@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { GameState, PlayerStats, Mission, ShopItem, DifficultyLevel } from './types';
+import { GameState } from './types';
 import GameEngine from './components/GameEngine';
 import Shop from './components/Shop';
 import HeroProfile from './components/HeroProfile';
@@ -8,13 +8,13 @@ import BattlePass from './components/BattlePass';
 import Ranking from './components/Ranking';
 import { generateDailyQuests } from './services/geminiService';
 
-const App: React.FC = () => {
-  const [gameState, setGameState] = useState<GameState>(GameState.MENU);
-  const [difficulty, setDifficulty] = useState<DifficultyLevel>('normal');
-  const [notification, setNotification] = useState<{message: string, type: 'success' | 'error'} | null>(null);
+const App = () => {
+  const [gameState, setGameState] = useState(GameState.MENU);
+  const [difficulty, setDifficulty] = useState('normal');
+  const [notification, setNotification] = useState(null);
   const [loadingMissions, setLoadingMissions] = useState(true);
   
-  const [stats, setStats] = useState<PlayerStats>({
+  const [stats, setStats] = useState({
     level: 1, xp: 0, coins: 20, gems: 0, highScore: 0, skin: 'default',
     unlockedSkins: ['default'],
     skills: [], battlePassXP: 0, battlePassLevel: 1, hasPremiumPass: false, unlockedRewards: [],
@@ -22,7 +22,7 @@ const App: React.FC = () => {
   });
 
   const [lastSessionResult, setLastSessionResult] = useState({ score: 0, coinsGained: 0, xpGained: 0, gemsGained: 0 });
-  const [missions, setMissions] = useState<Mission[]>([]);
+  const [missions, setMissions] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -31,7 +31,7 @@ const App: React.FC = () => {
       try {
         const daily = await generateDailyQuests(stats.level);
         if (active) {
-          setMissions(daily.map((m: any) => ({ ...m, current: 0, completed: false })));
+          setMissions(daily.map((m) => ({ ...m, current: 0, completed: false })));
           setLoadingMissions(false);
         }
       } catch (e) {
@@ -49,11 +49,11 @@ const App: React.FC = () => {
     }
   }, [notification]);
 
-  const showNotify = (message: string, type: 'success' | 'error') => {
+  const showNotify = (message, type) => {
     setNotification({ message, type });
   };
 
-  const updateMissionProgress = useCallback((type: string, amount: number) => {
+  const updateMissionProgress = useCallback((type, amount) => {
     setMissions(prev => prev.map(m => {
       if (m.type === type && !m.completed) {
         const newProgress = m.current + amount;
@@ -68,7 +68,7 @@ const App: React.FC = () => {
     }));
   }, []);
 
-  const handlePurchase = (item: ShopItem) => {
+  const handlePurchase = (item) => {
     setStats(prev => {
       const next = { ...prev };
       const balance = item.currency === 'coins' ? next.coins : next.gems;
@@ -104,7 +104,7 @@ const App: React.FC = () => {
     }
   };
 
-  const handleGameOver = (finalScore: number) => {
+  const handleGameOver = (finalScore) => {
     finalizeGame();
     const coinsGained = Math.floor(finalScore / 10);
     const xpGained = Math.floor(finalScore / 5);
@@ -125,7 +125,7 @@ const App: React.FC = () => {
     setGameState(GameState.GAME_OVER);
   };
 
-  const handleVictory = (finalScore: number) => {
+  const handleVictory = (finalScore) => {
     finalizeGame();
     const coinsGained = Math.floor(finalScore / 5);
     const xpGained = Math.floor(finalScore / 2);
@@ -267,7 +267,7 @@ const App: React.FC = () => {
                   <button 
                     key={lv} 
                     disabled={isLocked}
-                    onClick={() => { if(!isLocked) { setDifficulty(lv as DifficultyLevel); setGameState(GameState.PLAYING); } }} 
+                    onClick={() => { if(!isLocked) { setDifficulty(lv); setGameState(GameState.PLAYING); } }} 
                     className={`p-5 rounded-2xl border-2 transition-all text-left flex justify-between items-center group ${isLocked ? 'bg-slate-900/50 border-white/5 opacity-50 cursor-not-allowed' : 'bg-slate-800 border-white/5 hover:border-cyan-500'}`}
                   >
                     <div className="flex flex-col">

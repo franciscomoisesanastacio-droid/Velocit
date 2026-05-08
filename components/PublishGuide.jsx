@@ -1,29 +1,17 @@
 
 import React, { useState } from 'react';
-// @ts-ignore
 import JSZip from 'https://esm.sh/jszip';
 
-interface PublishGuideProps {
-  onClose: () => void;
-}
-
-const PublishGuide: React.FC<PublishGuideProps> = ({ onClose }) => {
+const PublishGuide = ({ onClose }) => {
   const [isExporting, setIsExporting] = useState(false);
 
   const downloadProject = async () => {
     setIsExporting(true);
     const zip = new JSZip();
 
-    // Simulação da estrutura de ficheiros para o ZIP
     const files = {
       'index.html': document.documentElement.outerHTML,
       'metadata.json': '{"name": "Nova Realm: Velocity", "description": "Jogo de aventura no multiverso", "requestFramePermissions": []}',
-      'types.ts': `export enum GameState { MENU = 'MENU', DIFFICULTY_SELECT = 'DIFFICULTY_SELECT', PLAYING = 'PLAYING', SHOP = 'SHOP', GAME_OVER = 'GAME_OVER', VICTORY = 'VICTORY', RANKING = 'RANKING', HERO = 'HERO', BATTLE_PASS = 'BATTLE_PASS', PUBLISH_GUIDE = 'PUBLISH_GUIDE' }
-export type DifficultyLevel = 'easy' | 'normal' | 'hard';
-export interface PlayerStats { level: number; xp: number; coins: number; gems: number; highScore: number; skin: string; unlockedSkins: string[]; skills: string[]; battlePassXP: number; battlePassLevel: number; hasPremiumPass: boolean; unlockedRewards: string[]; isFirstTime: boolean; }
-export type MissionType = 'COINS' | 'GEMS' | 'SCORE' | 'OBSTACLES';
-export interface Mission { id: string; title: string; description: string; reward: number; target: number; current: number; type: MissionType; completed: boolean; }
-export interface ShopItem { id: string; name: string; price: number; currency: 'coins' | 'gems'; image: string; category: 'skin' | 'boost' | 'skill'; description?: string; color?: string; glow?: string; icon?: string; }`,
       'README.md': '# Nova Realm: Velocity\n\nEste jogo foi criado por um jovem programador!\n\n## Como jogar\nBasta abrir o `index.html` ou aceder ao link do GitHub Pages.'
     };
 
@@ -62,7 +50,6 @@ export interface ShopItem { id: string; name: string; price: number; currency: '
 
         <div className="flex-1 overflow-y-auto p-8 sm:p-10 space-y-12">
           
-          {/* PASSO 1: DOWNLOAD */}
           <section className="space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-slate-950 font-black">1</span>
@@ -82,7 +69,6 @@ export interface ShopItem { id: string; name: string; price: number; currency: '
             </div>
           </section>
 
-          {/* PASSO 2: CRIAR REPO */}
           <section className="space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-slate-950 font-black">2</span>
@@ -90,7 +76,7 @@ export interface ShopItem { id: string; name: string; price: number; currency: '
             </div>
             <div className="bg-black/40 p-6 rounded-3xl border border-white/5 space-y-4">
               <p className="text-xs text-slate-400 leading-relaxed">
-                Vai a <a href="https://github.com" target="_blank" className="text-cyan-400 underline">GitHub.com</a> e faz login.
+                Vai a <a href="https://github.com" target="_blank" className="text-cyan-400 underline" rel="noreferrer">GitHub.com</a> e faz login.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex items-start gap-3 bg-white/5 p-4 rounded-2xl">
@@ -105,7 +91,6 @@ export interface ShopItem { id: string; name: string; price: number; currency: '
             </div>
           </section>
 
-          {/* PASSO 3: UPLOAD REAL */}
           <section className="space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-slate-950 font-black">3</span>
@@ -132,7 +117,6 @@ export interface ShopItem { id: string; name: string; price: number; currency: '
             </div>
           </section>
 
-          {/* PASSO 4: PAGES */}
           <section className="space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-slate-950 font-black">4</span>

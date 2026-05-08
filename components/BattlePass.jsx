@@ -1,12 +1,5 @@
 
 import React from 'react';
-import { PlayerStats } from '../types';
-
-interface BattlePassProps {
-  stats: PlayerStats;
-  onClose: () => void;
-  onClaim: (rewardId: string, rewardType: string, amount: number) => void;
-}
 
 const REWARDS = [
   { id: 'bp_1', level: 1, type: 'coins', amount: 100, name: 'Bônus de Moedas' },
@@ -19,7 +12,7 @@ const REWARDS = [
   { id: 'bp_8', level: 10, type: 'skin', amount: 1, name: 'Traje Neon Ghost', itemId: 'skin_epic' },
 ];
 
-const BattlePass: React.FC<BattlePassProps> = ({ stats, onClose, onClaim }) => {
+const BattlePass = ({ stats, onClose, onClaim }) => {
   const currentXP = stats.battlePassXP % 1000;
   const progress = (currentXP / 1000) * 100;
 

@@ -7,10 +7,9 @@ const BACKUP_MISSIONS = [
   { id: '3', title: 'Mestre da Esquiva', description: 'Pule sobre 20 obstáculos.', type: 'OBSTACLES', target: 20, reward: 300 }
 ];
 
-export const generateDailyQuests = async (playerLevel: number) => {
+export const generateDailyQuests = async (playerLevel) => {
   const fetchWithTimeout = async () => {
     try {
-      // Fix: Initialize GoogleGenAI with process.env.API_KEY directly.
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
@@ -40,7 +39,6 @@ export const generateDailyQuests = async (playerLevel: number) => {
     }
   };
 
-  // Se a API demorar mais de 1.8 segundos, cancela e usa o backup para manter a fluidez
   return Promise.race([
     fetchWithTimeout(),
     new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1800))

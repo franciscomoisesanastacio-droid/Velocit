@@ -1,33 +1,20 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { DifficultyLevel } from '../types';
 
-interface GameEngineProps {
-  onGameOver: (score: number) => void;
-  onVictory: (score: number) => void;
-  onCoinCollect: (amount: number) => void;
-  onGemCollect: (amount: number) => void; 
-  onObstaclePass?: () => void;
-  playerSkin: string;
-  skills: string[];
-  difficulty: DifficultyLevel;
-  isTutorial?: boolean;
-}
-
-const GameEngine: React.FC<GameEngineProps> = ({ onGameOver, onVictory, onCoinCollect, onGemCollect, onObstaclePass, playerSkin, skills, difficulty, isTutorial = false }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+const GameEngine = ({ onGameOver, onVictory, onCoinCollect, onGemCollect, onObstaclePass, playerSkin, skills, difficulty, isTutorial = false }) => {
+  const canvasRef = useRef(null);
   const [displayScore, setDisplayScore] = useState(0); 
-  const requestRef = useRef<number | undefined>(undefined);
+  const requestRef = useRef(undefined);
   
-  const [tutorialStep, setTutorialStep] = useState<'jump' | 'slide' | 'attack' | 'done'>(isTutorial ? 'jump' : 'done');
+  const [tutorialStep, setTutorialStep] = useState(isTutorial ? 'jump' : 'done');
   const [isPausedForInput, setIsPausedForInput] = useState(false);
   const timeDilation = useRef(1);
 
   const screenShake = useRef(0);
   const impactFlash = useRef(0);
   const playerSquash = useRef(1); 
-  const playerTrail = useRef<{x: number, y: number, w: number, h: number, alpha: number}[]>([]);
-  const particles = useRef<{x: number, y: number, vx: number, vy: number, size: number, color: string, life: number}[]>([]);
+  const playerTrail = useRef([]);
+  const particles = useRef([]);
 
   const config = {
     easy: { initialSpeed: 4.5, spawnRate: 150, multiplier: 1, winScore: 800 }, 
@@ -44,14 +31,14 @@ const GameEngine: React.FC<GameEngineProps> = ({ onGameOver, onVictory, onCoinCo
     hasShield: false, isAttacking: 0, isSliding: 0
   });
 
-  const obstacles = useRef<any[]>([]); 
-  const enemies = useRef<any[]>([]);   
-  const collectibles = useRef<any[]>([]);
+  const obstacles = useRef([]); 
+  const enemies = useRef([]);   
+  const collectibles = useRef([]);
   const frameCount = useRef(0);
   const gameSpeed = useRef(config.initialSpeed);
   const isFinished = useRef(false);
 
-  const createExplosion = (x: number, y: number, color: string) => {
+  const createExplosion = (x, y, color) => {
     for (let i = 0; i < 15; i++) {
       particles.current.push({
         x, y,
@@ -64,7 +51,7 @@ const GameEngine: React.FC<GameEngineProps> = ({ onGameOver, onVictory, onCoinCo
     }
   };
 
-  const handleInput = useCallback((action: 'jump' | 'slide' | 'attack') => {
+  const handleInput = useCallback((action) => {
     if (isFinished.current) return;
 
     if (isPausedForInput) {
@@ -103,7 +90,7 @@ const GameEngine: React.FC<GameEngineProps> = ({ onGameOver, onVictory, onCoinCo
   }, [tutorialStep, isPausedForInput, isFinished.current]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       const key = e.code;
       if (key === 'ArrowUp' || key === 'Space' || key === 'KeyW') handleInput('jump');
       if (key === 'ArrowDown' || key === 'KeyS') handleInput('slide');
@@ -183,7 +170,6 @@ const GameEngine: React.FC<GameEngineProps> = ({ onGameOver, onVictory, onCoinCo
       if (first && !first.wasTriggered && first.x < 420) setIsPausedForInput(true);
     }
 
-    // UPDATE & RENDER
     for (let i = collectibles.current.length - 1; i >= 0; i--) {
       const item = collectibles.current[i];
       item.x -= effectiveSpeed;

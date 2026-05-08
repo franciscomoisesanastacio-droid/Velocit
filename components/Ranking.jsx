@@ -1,11 +1,6 @@
 
 import React from 'react';
 
-interface RankingProps {
-  onClose: () => void;
-  playerScore: number;
-}
-
 const MOCK_RANKING = [
   { name: 'CyberDash', score: 15420, level: 42 },
   { name: 'NeonPulse', score: 12850, level: 38 },
@@ -14,7 +9,7 @@ const MOCK_RANKING = [
   { name: 'NovaKing', score: 8500, level: 28 },
 ];
 
-const Ranking: React.FC<RankingProps> = ({ onClose, playerScore }) => {
+const Ranking = ({ onClose, playerScore }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 animate-in slide-in-from-bottom duration-300">
       <div className="glass-card w-full max-w-lg rounded-[2.5rem] overflow-hidden flex flex-col border border-purple-500/30 shadow-[0_0_50px_rgba(168,85,247,0.2)]">
@@ -30,7 +25,7 @@ const Ranking: React.FC<RankingProps> = ({ onClose, playerScore }) => {
             {MOCK_RANKING.map((player, index) => (
               <div key={index} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/30 border border-white/5 group hover:bg-purple-500/10 hover:border-purple-500/30 transition-all">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-orbitron font-black text-lg ${index === 0 ? 'bg-yellow-500 text-slate-950' : 'bg-slate-700 text-slate-300'}`}>
-                  {index + 1}
+                   {index + 1}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">

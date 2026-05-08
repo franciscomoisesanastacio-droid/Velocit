@@ -1,19 +1,11 @@
 
 import React from 'react';
-import { PlayerStats } from '../types';
 import { SKINS_DATA } from './Shop';
 
-interface HeroProfileProps {
-  stats: PlayerStats;
-  onClose: () => void;
-  onSelectSkin: (skinId: string) => void;
-}
-
-const HeroProfile: React.FC<HeroProfileProps> = ({ stats, onClose, onSelectSkin }) => {
+const HeroProfile = ({ stats, onClose, onSelectSkin }) => {
   const nextLevelXp = stats.level * 1000;
   const progress = (stats.xp / nextLevelXp) * 100;
 
-  // Filtra apenas os trajes que o jogador JÁ COMPROU (estão em unlockedSkins)
   const mySkins = SKINS_DATA.filter(skin => 
     stats.unlockedSkins.includes(skin.id.replace('skin_', ''))
   );
@@ -24,12 +16,10 @@ const HeroProfile: React.FC<HeroProfileProps> = ({ stats, onClose, onSelectSkin 
         <div className="p-8 sm:p-14 overflow-y-auto flex-1">
           <div className="flex flex-col md:flex-row gap-16 items-start">
             
-            {/* Avatar e Progresso */}
             <div className="w-full md:w-1/3 flex flex-col items-center text-center space-y-8">
               <div className="relative">
                 <div className="w-48 h-48 rounded-[3rem] bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-1 shadow-[0_0_60px_rgba(6,182,212,0.3)]">
                   <div className="w-full h-full rounded-[2.8rem] bg-slate-950 flex items-center justify-center overflow-hidden relative">
-                    {/* Preview do Traje Atual */}
                     <div 
                       className="w-16 h-28 rounded-2xl"
                       style={{ 
@@ -59,7 +49,6 @@ const HeroProfile: React.FC<HeroProfileProps> = ({ stats, onClose, onSelectSkin 
               </div>
             </div>
 
-            {/* Coleção de Trajes */}
             <div className="w-full md:w-2/3 space-y-10">
                <div>
                   <div className="flex items-center justify-between mb-6">
@@ -92,9 +81,6 @@ const HeroProfile: React.FC<HeroProfileProps> = ({ stats, onClose, onSelectSkin 
                             <div className="absolute top-3 right-3 w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center text-[10px] text-slate-950 border-2 border-slate-950">
                                <i className="fas fa-check"></i>
                             </div>
-                          )}
-                          {!isEquipped && (
-                             <div className="absolute inset-0 bg-cyan-500/0 hover:bg-cyan-500/5 rounded-[2rem] transition-colors"></div>
                           )}
                         </button>
                       );

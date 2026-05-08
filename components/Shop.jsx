@@ -1,18 +1,7 @@
 
 import React, { useState } from 'react';
-import { ShopItem } from '../types';
 
-interface ShopProps {
-  onClose: () => void;
-  coins: number;
-  gems: number;
-  ownedSkills: string[];
-  unlockedSkins: string[];
-  currentSkin: string;
-  onBuy: (item: ShopItem) => void;
-}
-
-export const SKINS_DATA: (ShopItem & { color: string, glow: string })[] = [
+export const SKINS_DATA = [
   { id: 'skin_default', name: 'Original', price: 0, currency: 'coins', category: 'skin', color: '#00f2ff', glow: '#0ea5e9', image: '' },
   { id: 'skin_fire', name: 'Ígneo', price: 800, currency: 'coins', category: 'skin', color: '#f97316', glow: '#ff4500', image: '' },
   { id: 'skin_galaxy', name: 'Cósmico', price: 1500, currency: 'coins', category: 'skin', color: '#6366f1', glow: '#a855f7', image: '' },
@@ -23,7 +12,7 @@ export const SKINS_DATA: (ShopItem & { color: string, glow: string })[] = [
   { id: 'skin_gold', name: 'Dourado', price: 100, currency: 'gems', category: 'skin', color: '#fbbf24', glow: '#f59e0b', image: '' },
 ];
 
-export const SKILLS_DATA: (ShopItem & { icon: string, color: string })[] = [
+export const SKILLS_DATA = [
   { id: 'skill_double_jump', name: 'Salto Duplo', price: 500, currency: 'coins', category: 'skill', description: 'Permite um segundo salto no ar.', icon: 'fa-angles-up', color: '#0ea5e9', image: '' },
   { id: 'skill_shield', name: 'Escudo', price: 1200, currency: 'coins', category: 'skill', description: 'Protege contra um impacto fatal.', icon: 'fa-shield-halved', color: '#f8fafc', image: '' },
   { id: 'skill_magnet', name: 'Ímã Ativo', price: 2500, currency: 'coins', category: 'skill', description: 'Atrai moedas automaticamente.', icon: 'fa-magnet', color: '#fbbf24', image: '' },
@@ -32,10 +21,10 @@ export const SKILLS_DATA: (ShopItem & { icon: string, color: string })[] = [
   { id: 'skill_multiplier', name: 'Bônus X2', price: 40, currency: 'gems', category: 'skill', description: 'Dobra os ganhos de moedas.', icon: 'fa-xmark', color: '#f43f5e', image: '' },
 ];
 
-const Shop: React.FC<ShopProps> = ({ onClose, coins, gems, ownedSkills, unlockedSkins, currentSkin, onBuy }) => {
-  const [activeTab, setActiveTab] = useState<'skins' | 'skills'>('skins');
+const Shop = ({ onClose, coins, gems, ownedSkills, unlockedSkins, currentSkin, onBuy }) => {
+  const [activeTab, setActiveTab] = useState('skins');
 
-  const renderItem = (item: any) => {
+  const renderItem = (item) => {
     const itemSkinId = item.id.replace('skin_', '');
     const isOwned = item.category === 'skill' 
       ? ownedSkills.includes(item.id) 
@@ -83,7 +72,6 @@ const Shop: React.FC<ShopProps> = ({ onClose, coins, gems, ownedSkills, unlocked
     <div className="fixed inset-0 z-[100] flex flex-col bg-slate-950/98 backdrop-blur-xl p-2 sm:p-6 animate-in fade-in duration-300">
       <div className="w-full max-w-6xl mx-auto h-full rounded-[3.5rem] overflow-hidden flex flex-col border border-white/10 shadow-3xl bg-slate-900/40 relative">
         
-        {/* Top Header */}
         <div className="p-6 sm:p-10 flex items-center justify-between border-b border-white/5">
           <div className="flex flex-col">
             <h2 className="text-2xl sm:text-4xl font-orbitron font-black text-white italic uppercase tracking-tighter">Arsenal & Estilo</h2>
@@ -101,13 +89,11 @@ const Shop: React.FC<ShopProps> = ({ onClose, coins, gems, ownedSkills, unlocked
           </button>
         </div>
 
-        {/* Tab Selection */}
         <div className="flex bg-black/40 p-2 mx-6 sm:mx-10 mt-6 rounded-2xl border border-white/5 shrink-0">
           <button onClick={() => setActiveTab('skins')} className={`flex-1 py-4 font-orbitron font-black text-[11px] tracking-[0.3em] rounded-xl transition-all ${activeTab === 'skins' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'text-slate-500 hover:text-slate-300'}`}>TRAJES</button>
           <button onClick={() => setActiveTab('skills')} className={`flex-1 py-4 font-orbitron font-black text-[11px] tracking-[0.3em] rounded-xl transition-all ${activeTab === 'skills' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'text-slate-500 hover:text-slate-300'}`}>PODERES</button>
         </div>
 
-        {/* Grid Scrollable */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-10 pb-32">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {activeTab === 'skins' ? SKINS_DATA.map(renderItem) : SKILLS_DATA.map(renderItem)}
